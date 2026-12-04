@@ -1,7 +1,5 @@
 """Build the Windows portable bundle with PyInstaller.
 
-Run from backend/: uv run scripts/package_windows.py
-
 Requires pnpm (the frontend build runs inside odm.spec). Output:
 build/dist/odm/.
 """

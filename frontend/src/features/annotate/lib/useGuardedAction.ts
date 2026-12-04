@@ -3,9 +3,9 @@ import { ref, watch, type Ref } from "vue";
 /**
  * Runs actions behind a one-time confirmation. `run(action)` executes
  * immediately while `gate()` is false or after the user confirmed.
- * otherwise the action is deferred and `pending` turns true for the
- * caller's confirm dialog (`confirm` runs it, `cancel` drops it). The
- * confirmation resets whenever `scopeKey` changes.
+ * Any other case defers the action and turns `pending` true for the
+ * caller's confirm dialog. `confirm` runs the deferred action, `cancel`
+ * drops it. The confirmation resets whenever `scopeKey` changes.
  */
 export function useGuardedAction(gate: () => boolean, scopeKey: Ref<unknown>) {
   const pending = ref(false);

@@ -7,7 +7,6 @@ import ConfirmDialog from "@/components/ui/ConfirmDialog.vue";
 
 const exports = ref<ExportJob[]>([]);
 const submitting = ref(false);
-// non-null opens the delete confirmation
 const deleting = ref<ExportJob | null>(null);
 let timer: ReturnType<typeof setInterval> | undefined;
 

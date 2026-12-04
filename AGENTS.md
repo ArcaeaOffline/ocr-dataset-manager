@@ -56,7 +56,7 @@ instead of skipping it silently.
 
 ## PR policy
 
-Every PR description must include a verification note: either who (a **HUMAN**)
-ran what and confirmed the behavior, or the literal string `No human verifications`.
+Every PR description must include a verification note in the format
+defined in [CONTRIBUTING.md](./CONTRIBUTING.md#verification).
 Never write a verification claim for something that did not happen or
 was performed entirely by AI.

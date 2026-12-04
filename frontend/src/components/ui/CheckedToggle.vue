@@ -5,9 +5,7 @@ import Kbd from "./Kbd.vue";
 const props = withDefaults(
   defineProps<{
     modelValue: boolean;
-    /** label shown while unchecked */
     offLabel?: string;
-    /** label shown while checked */
     onLabel?: string;
   }>(),
   { offLabel: "标记为确认", onLabel: "已确认（点击取消）" },

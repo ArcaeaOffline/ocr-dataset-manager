@@ -3,7 +3,6 @@
 // over its full box
 const props = withDefaults(
   defineProps<{
-    /** backdrop color: page background or card surface */
     tone?: "page" | "card";
     /** spinner size, a size-* utility class */
     size?: string;

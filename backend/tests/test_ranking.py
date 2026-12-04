@@ -68,7 +68,6 @@ def test_dct_evidence_outweighs_average() -> None:
 
 
 def test_partial_match_scores_below_full_match_of_equal_quality() -> None:
-    # same per-type confidence, one source fewer -> strictly lower score
     both = [
         _typed("both", ImageHashType.AVERAGE, 0.8),
         _typed("both", ImageHashType.DCT, 0.8),

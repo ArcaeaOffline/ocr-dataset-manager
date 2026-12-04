@@ -1,4 +1,3 @@
-/** 8-digit zero-padded, apostrophe-grouped digits: 9123456 -> "09'123'456". */
 function groupDigits(value: number): string {
   return String(value)
     .padStart(8, "0")

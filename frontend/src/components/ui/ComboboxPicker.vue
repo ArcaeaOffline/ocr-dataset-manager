@@ -29,13 +29,11 @@ const props = withDefaults(
     panelTitle: string;
     panelPlaceholder: string;
     panelDescription: string;
-    /** entries the browse panel lists and filters */
     panelItems: T[];
     /** both panel and dropdown filtering use this against the lowercased query */
     panelMatch: (item: T, query: string) => boolean;
     /** entry id used by the panel's keyboard selection and listbox aria */
     panelIdOf: (item: T) => string;
-    /** caps the panel list length */
     panelLimit?: number;
     /** caps the dropdown options filtered from the catalog by the typed text;
      * unset disables that section */

@@ -93,7 +93,7 @@ useShortcuts(
             loading="lazy"
             :alt="`card ${index - 1}`"
           />
-          <!-- literal black mask: alpha modifiers drop on var()-based tokens -->
+          <!-- alpha modifiers drop on var()-based tokens, so the mask uses a literal black -->
           <span
             v-if="props.checkedIndexes.has(index - 1)"
             class="absolute inset-0 flex items-center justify-center bg-black/50 text-white"

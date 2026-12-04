@@ -3,11 +3,9 @@
 # (python -m PyInstaller --noconfirm --clean --workpath
 # build/pyinstaller --distpath build/dist).
 #
-# Datas land under sys._MEIPASS (= the onedir _internal directory):
-#   web/          built frontend, served by app.main
-#   alembic.ini   app.db looks for it at Path(__file__).parents[1],
-#                 which is _internal in a frozen app
-#   migrations/   alembic scripts, executed as data files at runtime
+# Datas land under sys._MEIPASS (= the onedir _internal directory): the
+# built frontend, alembic.ini together with the migrations directory,
+# and the B30 layout JSONs the recognizers read at runtime.
 
 import shutil
 import subprocess

@@ -24,9 +24,6 @@ _REPO_ROOT = Path(__file__).resolve().parents[2]
 
 CONFIG_FILENAME = "odm.toml"
 
-# settings whose string values resolve against a base directory (the
-# config file's directory for config-file values, the working directory
-# otherwise)
 _PATH_KEYS = ("data_dir", "ihdb_path")
 
 
@@ -61,7 +58,6 @@ class _SettingsModel(BaseModel):
         return value
 
 
-# one environment variable per field: ODM_ + upper-cased field name
 _ENV_NAMES = {name: f"ODM_{name.upper()}" for name in _SettingsModel.model_fields}
 
 
@@ -90,16 +86,12 @@ class Settings:
 
 
 def anchor_dir() -> Path:
-    """Directory the default data location hangs off: the repository
-    root in development, the executable's directory when frozen."""
     if getattr(sys, "frozen", False):
         return Path(sys.executable).resolve().parent
     return _REPO_ROOT
 
 
 def _web_dist_dir() -> Path | None:
-    """Built frontend bundled with the application, or None when there
-    is no frontend build (bare development checkout without one)."""
     if getattr(sys, "frozen", False):
         meipass = getattr(sys, "_MEIPASS", None)
         if meipass is None:
@@ -111,8 +103,6 @@ def _web_dist_dir() -> Path | None:
 
 
 def _config_location(explicit: str | None) -> Path | None:
-    """Config file to load, or None when only defaults and the
-    environment apply. An explicitly requested file must exist."""
     if explicit is not None:
         path = Path(explicit)
         if not path.is_file():
@@ -148,7 +138,6 @@ def _load_toml(path: Path) -> dict[str, object]:
 
 
 def _resolve_path(value: str, base: Path | None) -> Path:
-    """Expanduser, then join `base` (None: the current directory)."""
     path = Path(value).expanduser()
     if path.is_absolute():
         return path

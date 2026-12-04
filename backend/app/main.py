@@ -55,10 +55,10 @@ def health() -> dict[str, str]:
 
 
 def register_spa(app: FastAPI, dist: Path) -> None:
-    """Serve the built frontend from `dist`. Non-API paths that match no
-    file fall back to index.html (vue-router history mode). Call only
-    after every API route is registered: the catch-all swallows
-    whatever is registered later."""
+    """Register the SPA fallback route. Paths matching no file serve
+    index.html (vue-router history mode). Call only after every API
+    route is registered. The catch-all swallows whatever is registered
+    later."""
     index = dist / "index.html"
 
     @app.get("/{path:path}", include_in_schema=False)

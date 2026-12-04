@@ -263,8 +263,8 @@ async function toggleHidden(item: ImageItem) {
               >
                 无缩略图
               </div>
-              <!-- literal bg-black/50: opacity utilities silently fail on
-                   var()-based semantic tokens -->
+              <!-- opacity utilities silently fail on var()-based semantic
+                   tokens -->
               <div
                 v-if="item.hidden"
                 class="absolute inset-0 flex flex-col items-center justify-center gap-1 bg-black/50 text-white"

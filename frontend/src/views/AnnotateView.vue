@@ -164,8 +164,8 @@ const crossKindWarning = computed(() => {
   return `该图已按 B30/50 标注${cards}。保存 device 标注将删除其全部 B30 数据，此图改按 device 结果处理。`;
 });
 
-// the flow switch is ephemeral UI state seeded by the probe (never
-// persisted. Queue kind derives from saved rows)
+// the flow switch is ephemeral UI state seeded by the probe. Queue
+// kind derives from the saved rows
 const flowOverride = ref<"device" | "b30" | null>(null);
 const devicePrefillFetched = ref(false);
 const prefillLoading = ref(false);
@@ -199,7 +199,6 @@ async function fetchDevicePrefill() {
   }
 }
 
-// a saved draft or in-progress edits win. Prefill fills null fields only
 function fillEmptyFromPrefill(prefill: Prefill) {
   const candidates: [keyof ResultFields, number | string | null | undefined][] = [
     ["rois_type", prefill.rois_type],
@@ -402,8 +401,8 @@ useShortcuts(
           <i class="i-lucide-loader-circle size-6 animate-spin" />
         </div>
       </div>
-      <!-- break-all: imported filenames are one long unbreakable token
-           that would otherwise widen the page -->
+      <!-- imported filenames are one long unbreakable token that would
+           otherwise widen the page -->
       <div class="mt-1 flex items-center justify-between gap-2">
         <p class="break-all text-xs text-muted-foreground">{{ filename ?? imageId }}</p>
         <Button

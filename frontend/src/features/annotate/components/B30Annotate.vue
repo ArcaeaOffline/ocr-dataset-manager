@@ -233,7 +233,6 @@ async function onLayoutChange(value: string | null) {
   await applyLayoutSwitch(value);
 }
 
-// a layout switch awaiting confirmation. Non-null opens the confirm dialog
 const pendingLayout = ref<string | null>(null);
 const switchingLayout = ref(false);
 

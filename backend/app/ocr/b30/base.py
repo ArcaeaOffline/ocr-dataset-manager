@@ -35,9 +35,8 @@ def crop_card(mat: MatLike, rect: XYWHRect) -> MatLike:
 
 
 def _layouts_dir() -> Path:
-    """Layout JSON location: beside this module in development, under the
-    PyInstaller bundle root when frozen. Frozen code lives in the PYZ
-    archive, so the data anchor is the bundle path odm.spec declares."""
+    """Frozen code lives in the PYZ archive, so the data anchor is the
+    bundle path odm.spec declares."""
     if getattr(sys, "frozen", False):
         meipass = getattr(sys, "_MEIPASS", None)
         if meipass is not None:
@@ -159,7 +158,6 @@ def match_jacket(
     jacket_rect: XYWHRect,
     ihdb: ImageHashDatabaseIdProvider,
 ) -> tuple[str | None, list[dict[str, str | float]]]:
-    """Look a card's jacket up in the image hash database."""
     from arcaea_offline_ocr.providers import ImageCategory  # noqa: PLC0415
 
     results = []

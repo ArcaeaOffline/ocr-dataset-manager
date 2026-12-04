@@ -51,7 +51,6 @@ export type DeviceRois = Schemas["DeviceRoisOut"];
 
 export type QueueKind = ImageItem["kind"];
 
-/** Sidebar slice of the queue: annotation state, or the hidden bin. */
 export type ImageCategory = "all" | "unchecked" | "checked" | "hidden";
 
 export type ImageCounts = Schemas["ImageCountsOut"];
@@ -68,7 +67,6 @@ export type QueueTraversal = {
   direction?: "asc" | "desc";
 };
 
-/** Ordering half of the traversal context, without the category slice. */
 export type QueueSort = Pick<QueueTraversal, "order_by" | "direction">;
 
 export type SongEntry = Schemas["SongOut"];
@@ -106,7 +104,6 @@ const catalogCache: Record<"songs" | "partners", Promise<unknown> | null> = {
 };
 
 function cachedCatalog<T>(key: "songs" | "partners", fetcher: () => Promise<T>): Promise<T> {
-  // a failed fetch is not memoized, so the next call retries
   catalogCache[key] ??= fetcher().catch((e: Error) => {
     catalogCache[key] = null;
     throw e;

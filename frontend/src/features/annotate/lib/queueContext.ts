@@ -28,11 +28,10 @@ export function readQueueTraversal(query: LocationQuery): QueueTraversal {
 }
 
 /**
- * Route binding of the traversal context for the annotate flows:
- * `traversal` re-parses the query on every navigation, and
- * `annotateLocation` hops to another annotate image carrying the query
- * along, so a walk keeps stepping through the slice the queue view
- * listed.
+ * Binding between the annotate flows and the queue traversal query.
+ * `traversal` re-parses the query on every navigation. `annotateLocation`
+ * hops to another annotate image carrying the query along, so a walk
+ * keeps stepping through the slice the queue view listed.
  */
 export function useQueueTraversal() {
   const route = useRoute();

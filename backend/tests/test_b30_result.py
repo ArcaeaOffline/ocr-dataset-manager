@@ -67,7 +67,6 @@ def test_put_b30_result_creates_rows_and_echoes(
     body = response.json()
     assert set(body) == RESULT_KEYS
     assert body["layout"] == LAYOUT_ID
-    # components echo back ordered by grid index
     assert body["components"] == components
     assert all(set(c) == COMPONENT_KEYS for c in body["components"])
 

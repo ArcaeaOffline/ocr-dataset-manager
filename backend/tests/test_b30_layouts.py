@@ -130,7 +130,7 @@ def test_probe_classifies_arcaeaonline_by_badge_and_strip() -> None:
         _paint(img, badge.rounded(), 60)
         glyph = XYWHRect(badge.x, badge.y, badge.w, badge.h * 0.2)
         _paint(img, glyph.rounded(), 255)
-        # score strip: dark band with white digits
+        # the probe's strip check only requires a dark band
         strip = card + layout.field_rect("score", 1.0)
         _paint(img, strip.rounded(), 20)
     guess = probe(img)

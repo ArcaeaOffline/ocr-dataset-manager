@@ -1,9 +1,9 @@
 """yurisaki B50 card recognition.
 
-Card fields (canonical card is 390x135): jacket on the left, then title
-with the difficulty color bar, the score, the "Potential a > b" line
-ending in the clear badge, and the "P: n (+s) F: n L: n" counter line.
-Cards render no partner, max recall, or early/late data."""
+The canonical card is 390x135. Jacket on the left, then the title with
+the difficulty color bar, the score, the "Potential a > b" line ending
+in the clear badge, and the "P: n (+s) F: n L: n" counter line. Cards
+render no partner, max recall, or early/late data."""
 
 from __future__ import annotations
 

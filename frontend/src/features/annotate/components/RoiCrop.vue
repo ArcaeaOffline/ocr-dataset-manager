@@ -5,9 +5,7 @@ import { roiCropStyle, type FieldCrop } from "../lib/roiCropStyle";
 
 const props = defineProps<
   FieldCrop & {
-    /** width tier: crops fill their container up to the tier cap -
-     * sm 84 px, md 128 px, lg 168 px - and shrink below it on narrow
-     * containers. Defaults to lg */
+    /** width cap per tier: sm 84 px, md 128 px, lg 168 px */
     size?: "sm" | "md" | "lg";
   }
 >();

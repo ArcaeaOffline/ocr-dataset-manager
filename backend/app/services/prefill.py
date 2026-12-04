@@ -328,7 +328,6 @@ def cropped_canvas(relative_path: str) -> MatLike:
 
 
 def cropped_jpeg(relative_path: str) -> bytes:
-    """JPEG of `cropped_canvas`."""
     cropped = cropped_canvas(relative_path)
     ok, buf = cv2.imencode(".jpg", cropped, [int(cv2.IMWRITE_JPEG_QUALITY), 95])
     if not ok:

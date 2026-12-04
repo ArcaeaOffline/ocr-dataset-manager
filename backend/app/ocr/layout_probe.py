@@ -1,9 +1,9 @@
 """Screenshot layout probing.
 
-Decides which renderer produced an image before any OCR runs. Two
-stages: an aspect-ratio gate over the known bot canvases (free - bots
-render pixel-exact fixed sizes), then a per-candidate structural check
-on card-interior statistics that do not depend on the screenshot's
+Decides which renderer produced an image before any OCR runs. The
+aspect-ratio gate over the known bot canvases is cheap because bots
+render pixel-exact fixed sizes. Structural checks then use
+card-interior statistics that do not depend on the screenshot's
 background art. The 16:9 portrait device aspect (0.5625) collides with
 arcaeaonline B50 (0.561), so that bucket tries the arcaeaonline check
 first and falls through to the device ROIs selector.

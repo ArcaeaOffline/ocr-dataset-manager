@@ -314,8 +314,9 @@ def _after_current_expr(
     nullable: bool,
 ) -> ColumnElement[bool]:
     """Keyset condition selecting the entries strictly after the current
-    image in the walk order (key column in `direction`, id tie-break in
-    the same direction, NULLs always last - matching `order_exprs`)."""
+    image in the walk order. The key column sorts in `direction`, the id
+    tie-break follows the same direction, and NULLs stay last, matching
+    `order_exprs`."""
     if current_key is None:
         # the current image sits in the NULL zone, which sorts last
         if direction == "asc":
@@ -344,8 +345,8 @@ def adjacent_image(
     direction: SortDirection,
 ) -> str | None:
     """Id of the adjacent image in queue order, starting after `current`
-    and wrapping around the cycle (prev walks the reversed direction,
-    which is the same cycle). None when the queue is empty. The current
+    and wrapping around the cycle. prev walks the same cycle in reverse.
+    None when the queue is empty. The current
     image only anchors the walk - it may lie outside the queue, e.g. a
     just-saved unchecked item. Ordering matches the listing."""
     if flow == "b30" and category == "unchecked":

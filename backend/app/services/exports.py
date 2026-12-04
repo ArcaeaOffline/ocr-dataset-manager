@@ -297,8 +297,6 @@ def _number_samples(result: DeviceResult) -> list[tuple[str, int, str]]:
 
 
 def _write_crop(rois_dir: Path, image_id: str, field: str, crop: MatLike) -> str:
-    """Encode one ROI crop as PNG under rois/. Returns its path relative
-    to rois/."""
     ok, buf = cv2.imencode(".png", crop)
     if not ok:
         msg = f"failed to encode crop: {image_id} {field}"
@@ -336,8 +334,6 @@ def _write_meta(
 
 
 def _write_readme(out_dir: Path, export: Export, per_field: Counter[str]) -> None:
-    """README.md orients the archive reader: what the bundled loader
-    does and the export's counts."""
     if per_field:
         fields = "\n".join(
             f"  - {field}: {count}" for field, count in sorted(per_field.items())

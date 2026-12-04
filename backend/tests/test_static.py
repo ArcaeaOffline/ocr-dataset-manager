@@ -1,6 +1,3 @@
-"""SPA static serving: file responses, index.html fallback for
-client-side routes, API 404 passthrough, and traversal rejection."""
-
 from pathlib import Path
 
 from fastapi import FastAPI

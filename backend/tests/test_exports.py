@@ -209,7 +209,6 @@ def test_export_text_matches_annotate_preview(
     samples = _samples_by_field(_manifest(export))
     assert samples["score"]["text"] == "09'123'456"
     assert samples["score"]["value"] == 9123456
-    # a zero high score renders unpadded
     assert samples["high_score"]["text"] == "0"
     assert samples["high_score"]["value"] == 0
     assert samples["high_score_delta"]["text"] == "-00'001'234"

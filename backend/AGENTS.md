@@ -99,9 +99,11 @@ can be reset any time by deleting `data/odm.sqlite3`.
 
 ## Conventions
 
-- Sessions are injected with `Depends(get_session)`. Endpoints never
-  open `SessionLocal` themselves. The import pipeline's background
-  thread is the deliberate exception, as it is not request-scoped.
+- Routers use `Depends(get_session)` and never open `SessionLocal`
+  themselves. The import and export services are the deliberate
+  exception. Their start functions commit the job row in a dedicated
+  session before the worker thread spawns. Worker threads own their
+  sessions and run outside any request scope.
 - Routers stay thin: endpoints, parameter validation, HTTP error
   mapping. Query and business logic live in services, not routers.
 - SQLAlchemy 2.0 `select()` style only.
@@ -136,4 +138,4 @@ can be reset any time by deleting `data/odm.sqlite3`.
   be annotated manually via the flow switch, but OCR prefill for them
   needs a new `B30Layout` + recognizer.
 - Near-duplicate warnings: the perceptual hash column is populated but
-  nothing compares it yet.
+  nothing compares it.

@@ -17,7 +17,6 @@ describe("matchShortcut", () => {
     expect(matchShortcut(event("Enter", true), bindings)?.key).toBe("enter");
     expect(matchShortcut(event("s", true), bindings)?.key).toBe("s");
     expect(matchShortcut(event("s"), bindings)?.key).toBe("s");
-    // ctrl+s never reaches the plain-s binding
     expect(matchShortcut(event("s", true), bindings)).not.toBe(bindings[2]);
     expect(matchShortcut(event("s"), bindings)).not.toBe(bindings[1]);
   });
@@ -33,7 +32,6 @@ describe("matchShortcut", () => {
   });
 
   it("treats Cmd (metaKey) as the ctrl modifier for macOS", () => {
-    // Cmd+S must save, not fall through to the plain-s binding
     const cmdS = matchShortcut(event("s", false, false, true), bindings);
     expect(cmdS).toBe(bindings[1]);
     expect(cmdS).not.toBe(bindings[2]);

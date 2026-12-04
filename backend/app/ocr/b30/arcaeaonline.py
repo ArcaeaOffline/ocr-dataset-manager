@@ -1,9 +1,9 @@
 """arcaeaonline card recognition, shared by the B30 and B50 variants.
 
-Card fields (canonical card is 330x250): rank badge top-left, level
-diamond top-right, jacket center, play potential and grade on the left
-column, score strip at the bottom with the clear letter badge to its
-right, title below the strip. The level diamond keeps one color across
+The canonical card is 330x250. Rank badge top-left, level diamond
+top-right, jacket center. Play potential and grade on the left column,
+the score strip at the bottom with the clear letter badge to its right,
+and the title below the strip. The level diamond keeps one color across
 difficulties, so cards render no rating class or P/F/L counters.
 The score strip is white text over the jacket art, so detection-less
 recognition is required (detection hallucinates digits from jacket

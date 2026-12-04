@@ -100,9 +100,8 @@ class Image(Base):
 
 
 class OriginalFilename(Base):
-    """Provenance record: stored image uuid -> filename it arrived as.
-
-    Kept out of `images` so the core table stays about the file itself."""
+    """Kept out of `images` so the core table stays about the file
+    itself."""
 
     __tablename__ = "image_original_filenames"
 

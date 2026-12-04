@@ -16,7 +16,6 @@ const emit = defineEmits<{
   "update:modelValue": [value: string | null];
 }>();
 
-// the typed id or name resolves to a partner for the avatar preview
 const selectedPartner = computed(() => {
   const t = props.modelValue?.trim().toLowerCase() ?? "";
   if (t === "") return null;
